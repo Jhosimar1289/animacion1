@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Animación Neón con Música</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #050505, #000000 90%);
+      font-family: 'Arial Black', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3.5em;
+      color: #fff;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px #0ff, 0 0 20px #0ff,
+                   0 0 40px #0ff, 0 0 80px #0ff;
+      animation: cambioColor 4s infinite alternate, parpadeo 2s infinite;
+    }
+
+    @keyframes cambioColor {
+      0%   { text-shadow: 0 0 20px #0ff, 0 0 40px #0ff, 0 0 80px #0ff; color: #0ff; }
+      50%  { text-shadow: 0 0 20px #f0f, 0 0 40px #f0f, 0 0 80px #f0f; color: #f0f; }
+      100% { text-shadow: 0 0 20px #ff0, 0 0 40px #ff0, 0 0 80px #ff0; color: #ff0; }
+    }
+
+    @keyframes parpadeo {
+      0%, 100% { opacity: 1; }
+      45% { opacity: 0.7; }
+      50% { opacity: 0.4; }
+      55% { opacity: 0.9; }
+    }
+
+    .circulo {
+      width: 150px;
+      height: 150px;
+      border: 3px solid cyan;
+      border-radius: 50%;
+      box-shadow: 0 0 20px cyan, 0 0 50px cyan, 0 0 100px cyan;
+      animation: girar 6s linear infinite, flotar 3s ease-in-out infinite alternate;
+      margin-top: 40px;
+    }
+
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes flotar {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-30px); }
+    }
+
+    .barras {
+      display: flex;
+      gap: 15px;
+      margin-top: 50px;
+    }
+
+    .barra {
+      width: 15px;
+      height: 80px;
+      background: magenta;
+      border-radius: 10px;
+      box-shadow: 0 0 15px magenta, 0 0 40px magenta;
+      animation: saltar 1.5s infinite ease-in-out;
+    }
+
+    .barra:nth-child(2) { animation-delay: 0.2s; background: cyan; box-shadow: 0 0 15px cyan, 0 0 40px cyan; }
+    .barra:nth-child(3) { animation-delay: 0.4s; background: lime; box-shadow: 0 0 15px lime, 0 0 40px lime; }
+    .barra:nth-child(4) { animation-delay: 0.6s; background: yellow; box-shadow: 0 0 15px yellow, 0 0 40px yellow; }
+    .barra:nth-child(5) { animation-delay: 0.8s; background: fuchsia; box-shadow: 0 0 15px fuchsia, 0 0 40px fuchsia; }
+
+    @keyframes saltar {
+      0%, 100% { transform: scaleY(0.3); opacity: 0.6; }
+      50% { transform: scaleY(1.5); opacity: 1; }
+    }
+
+    /* Botón */
+    #music-btn {
+      margin-top: 40px;
+      padding: 12px 25px;
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #0ff;
+      background: transparent;
+      border: 2px solid #0ff;
+      border-radius: 8px;
+      cursor: pointer;
+      text-shadow: 0 0 10px #0ff;
+      box-shadow: 0 0 10px #0ff, 0 0 30px #0ff;
+      transition: all 0.3s;
+    }
+
+    #music-btn:hover {
+      color: #f0f;
+      border-color: #f0f;
+      text-shadow: 0 0 10px #f0f;
+      box-shadow: 0 0 15px #f0f, 0 0 40px #f0f;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Bienvenido al Mundo Neón ⚡</h1>
+  <div class="circulo"></div>
+  <div class="barras">
+    <div class="barra"></div>
+    <div class="barra"></div>
+    <div class="barra"></div>
+    <div class="barra"></div>
+    <div class="barra"></div>
+  </div>
+
+  <!-- Botón -->
+  <button id="music-btn">🎶 Reproducir Música</button>
+
+  <!-- Música de ejemplo desde internet -->
+  <audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const btn = document.getElementById("music-btn");
+    const music = document.getElementById("bg-music");
+    let playing = false;
+
+    btn.addEventListener("click", () => {
+      if (playing) {
+        music.pause();
+        btn.textContent = "🎶 Reproducir Música";
+      } else {
+        music.play();
+        btn.textContent = "⏸️ Pausar Música";
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>
+
+
